@@ -26,6 +26,42 @@ Training took about 3.5 hours in total on one laptop GPU (RTX 5080), 4,096 simul
 
 ## Method
 
+Every motion in the video comes from a reinforcement-learning policy driving the simulated robot. A planned motion
+says where the body should be; the policy has to produce joint commands that make the real dynamics follow it.
+
+```mermaid
+flowchart TD
+  subgraph PLAN["1. Plan the motion (no motion capture)"]
+    KP["Key poses for the hips, torso, feet and palms"] --> IK["Whole-body inverse kinematics<br/>on the MuJoCo G1 model, 50 Hz"]
+    BA["Exact ballistic arc of the centre of mass<br/>for the push-off and flight"] --> IK
+    IK --> SET["Set built around the motion:<br/>slab, gap, stones, rim and holds"]
+  end
+  subgraph LEARN["2. Learn to perform it (reinforcement learning)"]
+    SIM["4,096 simulated G1s in parallel (MuJoCo Warp)<br/>real masses, joint ranges and motor torque limits<br/>hands as hooks that latch onto holds"]
+    POL["Tracking policy trained with PPO<br/>sees: the next frame of the plan, its own body state,<br/>which hands are latched<br/>outputs: joint position targets at 50 Hz"]
+    SIM -- "body state, reward for staying close to the plan" --> POL
+    POL -- "joint targets" --> SIM
+  end
+  IK -- "reference motion" --> SIM
+  SET --> SIM
+  POL --> GATE{"Stopping rule, every few hundred iterations:<br/>played once from the start with no noise:<br/>never falls, hands latched at least 80 %,<br/>ends near the planned spot"}
+  GATE -- "not learned" --> EASE["Ease the plan (narrower gap, lower rim)<br/>and continue from the last policy"]
+  EASE --> KP
+  GATE -- "passes" --> RUN["One recorded run in physics"]
+  RUN --> AUDIT["Physics audit: joint speeds against motor ratings,<br/>time at the torque limit, hook latches"]
+  RUN -.-> VID["Shown as it is in the video"]
+```
+
+The hero policy was trained in three stages, each continuing from the previous one:
+
+```mermaid
+flowchart LR
+  H1["First plan: 0.70 m gap, rim 1.55 m above the slab<br/>iterations 0 to 2,500<br/>learned to sit back instead of leaping"]
+  H2["Easier leap: 0.55 m gap, rim 1.45 m<br/>iterations 2,500 to 4,000<br/>leap learned about 400 iterations in"]
+  H3["Ending matched to the film's hero<br/>iterations 4,000 to 5,000<br/>passed the stopping rule at 5,000"]
+  H1 --> H2 --> H3
+```
+
 **Robot and limits.** The G1 model from mjlab (29 joints, 33.3 kg) with position-controlled joints and Unitree's
 effort limits: 25 Nm at the shoulders, elbows and wrist roll, 5 Nm at wrist pitch and yaw, 88 to 139 Nm at the hips
 and knees, 50 Nm at the ankles. Two consequences shaped the whole design:
