@@ -1,0 +1,228 @@
+{
+ "pit": {
+  "cx": -2.95,
+  "cy": 0.0,
+  "r": 3.5,
+  "rim": 1.45,
+  "bottom": -12.0,
+  "sun_elevation": 42,
+  "sun_azimuth": 250,
+  "sun_energy": 4.5,
+  "sky_strength": 0.25,
+  "haze": 0.025,
+  "volume": true,
+  "extra_boxes": [
+   {
+    "name": "slab_beam",
+    "pos": [
+     -0.8,
+     2.15,
+     -0.225
+    ],
+    "size": [
+     0.8,
+     1.35,
+     0.225
+    ]
+   }
+  ],
+  "fort_azimuth": 150,
+  "fort_style": "none",
+  "fort_distance": 75.0,
+  "sand_value": 0.42,
+  "stone_value": 0.32,
+  "exposure": -0.7,
+  "dust": 4.5,
+  "modules": [
+   "ground",
+   "pit",
+   "wellhead",
+   "fort",
+   "vegetation",
+   "integrate"
+  ],
+  "ground_style": "none",
+  "ground": {
+   "value": 0.8,
+   "sat": 1.2
+  },
+  "pit": {
+   "seed": 5,
+   "slab_value": 0.1,
+   "block_value": 0.8,
+   "ledge_cam_clear": 0.6,
+   "hold_amp": 0.013,
+   "hold_chip": 0.008,
+   "wall_value": 0.8,
+   "dust_value": 0.45
+  },
+  "wellhead": {
+   "seed": 11,
+   "height": 0.54,
+   "thickness": 0.52,
+   "clearance": 0.45,
+   "ramp": [
+    0.25,
+    0.15
+   ],
+   "inner_style": "rubble",
+   "albedo": 0.25,
+   "ropes": true,
+   "bucket": true,
+   "berm": true,
+   "debug": false,
+   "coil_az": 20.5,
+   "bucket_az": -21.0,
+   "inner_slate": 0.0,
+   "grime": 1.5,
+   "stone_contrast": 1.1,
+   "rope_sheen": 0.1,
+   "rope_sheen_tint": [
+    0.55,
+    0.42,
+    0.25
+   ],
+   "iron_value": 3.0,
+   "rust": [
+    0.38,
+    0.55
+   ],
+   "coil_style": "mound",
+   "rope_tone": [
+    0.78,
+    0.74,
+    0.7
+   ],
+   "inner_crust": 0.8,
+   "mortar_value": 0.65,
+   "dust_tone": [
+    0.24,
+    0.21,
+    0.17
+   ],
+   "cap_desat": 0.55
+  },
+  "fort": {
+   "trees": false,
+   "shift": -24.0,
+   "contrast": 2.0,
+   "hill": 9.0,
+   "bank": 14.0,
+   "rough": 1.0,
+   "merlon_drop": 0.14,
+   "merlon_jitter": 0.18,
+   "window_jitter": 0.16,
+   "window_drop": 0.1,
+   "boulders": "angular",
+   "boulder_n": 16,
+   "boulder_scale": 0.75,
+   "streak_k": 1.5,
+   "stone_bump": 1.6,
+   "rock_value": 0.15,
+   "haze_strength": 0.7,
+   "yaw": 15.0,
+   "distance": 100.0,
+   "scale": 0.85
+  },
+  "vegetation": {
+   "anchor": {
+    "task": "hero",
+    "frame": 434,
+    "dx": -0.2,
+    "dist": 17.0
+   },
+   "density": 2.0,
+   "r_max": 64.0,
+   "max_rise": 16.0,
+   "max_slope_deg": 38.0,
+   "fort_foot_n_grass": 2500,
+   "fort_foot_spread": 34.0,
+   "grass_value": 0.85
+  },
+  "integrate": {
+   "grade": {
+    "slope": [
+     1.02,
+     1.0,
+     0.97
+    ],
+    "offset": [
+     0,
+     0,
+     0
+    ],
+    "sky_shift": -0.09,
+    "sky_sat": 1.15,
+    "warm_sat": 1.0,
+    "sky_value": 1.0,
+    "mask": [
+     0.08,
+     0.3
+    ]
+   },
+   "bats_warm": true
+  },
+  "exit_azimuth_deg": -0.2
+ },
+ "bats": null,
+ "tail_s": 0.0,
+ "timewarp": [
+  [
+   0.85,
+   1.5,
+   0.5
+  ],
+  [
+   2.0,
+   3.0,
+   0.5
+  ]
+ ],
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 2.0,
+   "pos": [
+    0.3,
+    -1.0,
+    -0.8
+   ],
+   "pos_end": [
+    0.32,
+    -0.98,
+    -0.9
+   ],
+   "at": [
+    0.25,
+    0.0,
+    0.9
+   ],
+   "follow": 0.2,
+   "lens": 20,
+   "fstop": 5.6
+  },
+  {
+   "t0": 2.0,
+   "t1": 3.75,
+   "pos": [
+    -2.3,
+    -0.9,
+    -2.2
+   ],
+   "pos_end": [
+    -2.3,
+    -0.9,
+    -3.2
+   ],
+   "at": [
+    0.25,
+    0.9,
+    -4.0
+   ],
+   "follow": 0.6,
+   "lens": 24,
+   "fstop": 5.6,
+   "exposure": 1.5
+  }
+ ]
+}

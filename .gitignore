@@ -1,0 +1,16 @@
+# generated locally
+exports/
+renders/
+logs/
+__pycache__/
+*.pyc
+
+# movie files
+/*.mp4
+/*.mov
+/*.mkv
+# files written by the commands in REPRODUCE.md
+motions/*_qpos.npz
+motions/*_rollout.npz
+motions/hero_first_plan.npz
+motions/hero_easier_plan.npz
